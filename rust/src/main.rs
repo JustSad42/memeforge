@@ -3,7 +3,7 @@
 //!   MemeForge.exe --tray    start in the background (tray icon + quick-meme hotkey)
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod sleep;
+use tray_webview::sleep;
 mod export;
 mod library;
 mod settings;

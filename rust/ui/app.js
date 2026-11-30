@@ -3,6 +3,8 @@ import { icon } from "./icons.js";
 import { $, $$, h, esc, call, listen, win, toast, menu, modal, fmtBytes, ago, matches, score, addBlobs, rangeFill } from "./api.js";
 import { libUrl } from "./render.js";
 import { initEditor, openItem, openScene, setSettings, isOpen } from "./editor.js";
+// The themed dropdown hands its keys to the page: keep them in the list, as the old one did (Esc closes only the list).
+addEventListener('keydown', function (e) { if (e.target.closest && e.target.closest('option')) e.stopImmediatePropagation(); }, true);
 
 const st = {
   items: [],

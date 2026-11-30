@@ -3,6 +3,8 @@ import { icon } from "./icons.js";
 import { $, $$, esc, call, listen, win, toast, matches, score } from "./api.js";
 import { libUrl, sceneFromItem, loadSceneMedia, renderScene, layout, timeline } from "./render.js";
 import { exportScene, remember, memeName } from "./exporter.js";
+// The themed dropdown hands its keys to the page: keep them in the list, as the old one did (Esc closes only the list).
+addEventListener('keydown', function (e) { if (e.target.closest && e.target.closest('option')) e.stopImmediatePropagation(); }, true);
 
 const st = { items: [], list: [], idx: 0, mode: "text", scene: null, media: new Map(), settings: {}, texts: [], busy: false, t0: performance.now() };
 const cv = $("#cv");
